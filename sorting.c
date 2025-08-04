@@ -15,6 +15,10 @@ double sort_array(const char *algorithm, unsigned *array, short len) {
         endTick = clock();
     } else if (strcmp(algorithm, "no") == 0) {
         return 0.0;
+    } else if (strcmp(algorithm, "selection") == 0) {
+        startTick = clock();
+        selection_sort(array, len);
+        endTick = clock();
     } else {
         printf("Unknown sorting algorithm: %s\n", algorithm);
         return -1;
@@ -25,4 +29,24 @@ double sort_array(const char *algorithm, unsigned *array, short len) {
 
 int compare_unsigned(const void *left, const void *right) {
     return (*(unsigned *)left - *(unsigned *)right);
+}
+
+void selection_sort(unsigned *array, short len) {
+    for (short currPos = 0; currPos < len; ++currPos) {
+        unsigned currVal = array[currPos];
+
+        short minPos = currPos;
+        unsigned minVal = currVal;
+
+        for (short pos = currPos + 1; pos < len; ++pos) {
+            unsigned val = array[pos];
+            if (val < minVal) {
+                minVal = val;
+                minPos = pos;
+            }
+        }
+
+        array[currPos] = minVal;
+        array[minPos] = currVal;
+    }
 }
