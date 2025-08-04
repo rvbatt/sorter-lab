@@ -32,14 +32,17 @@ int compare_unsigned(const void *left, const void *right) {
 }
 
 void selection_sort(unsigned *array, short len) {
-    for (short currPos = 0; currPos < len; ++currPos) {
-        unsigned currVal = array[currPos];
+    short currPos, minPos, pos;
+    unsigned currVal, minVal, val;
 
-        short minPos = currPos;
-        unsigned minVal = currVal;
+    for (currPos = 0; currPos < len; ++currPos) {
+        currVal = array[currPos];
 
-        for (short pos = currPos + 1; pos < len; ++pos) {
-            unsigned val = array[pos];
+        minPos = currPos;
+        minVal = currVal;
+
+        for (pos = currPos + 1; pos < len; ++pos) {
+            val = array[pos];
             if (val < minVal) {
                 minVal = val;
                 minPos = pos;
