@@ -20,6 +20,10 @@ double sort_array(const char *algorithm, unsigned *array, short len) {
         startTick = clock();
         selection_sort(array, len);
         endTick = clock();
+    } else if (strcmp(algorithm, "doubleSelection") == 0) {
+        startTick = clock();
+        double_selection_sort(array, len);
+        endTick = clock();
     } else {
         printf("Unknown sorting algorithm: %s\n", algorithm);
         return -1;
@@ -48,6 +52,47 @@ void selection_sort(unsigned *array, short len) {
 
         array[currPos] = minVal;
         array[minPos] = currVal;
+    }
+}
+
+void double_selection_sort(unsigned *array, short len) {
+    short step, minPos, maxPos, pos;
+    unsigned minVal, maxVal, val;
+
+    for (step = 0; step < len / 2; ++step) {
+        minVal = array[step];
+        maxVal = array[len - 1 - step];
+
+        if (maxVal < minVal) { // swap min and max
+            val = minVal;
+            minVal = maxVal;
+            maxVal = val;
+
+            minPos = len - 1 - step;
+            maxPos = step;
+        } else {
+            minPos = step;
+            maxPos = len - 1 - step;
+        }
+
+        for (pos = step + 1; pos < len - 1 - step; ++pos) {
+            val = array[pos];
+            if (val < minVal) {
+                minVal = val;
+                minPos = pos;
+            }
+            if (val > maxVal) {
+                maxVal = val;
+                maxPos = pos;
+            }
+        }
+
+        swap(array, step, minPos);
+        if (maxPos == step) {
+            swap(array, len - 1 - step, minPos);
+        } else {
+            swap(array, len - 1 - step, maxPos);
+        }
     }
 }
 
