@@ -20,6 +20,7 @@ int main(int argc, char *argv[]) {
     int returnCode = 0;
     short len = 16;
     unsigned *unsorted, *sorted, *toSort;
+    unsigned seed;
     char *algorithm, *debug;
     double benchmarkTime, testTime;
 
@@ -39,15 +40,17 @@ int main(int argc, char *argv[]) {
     }
 
     if (argc < 4) {
-        srand((unsigned) time(NULL));
+        seed = (unsigned) time(NULL);
     }
     else {
-        srand((unsigned) strtol(argv[3], &debug, 10));
+        seed = (unsigned) strtol(argv[3], &debug, 10);
         if (strcmp(debug, "\0") != 0) {
             printf("Invalid character in seed: %s\n", debug);
             return 3;
         }
     }
+    printf("Seed for pseudo-random number generator: %u\n", seed);
+    srand(seed);
 
     unsorted = (unsigned*) malloc(len * sizeof(unsigned));
     randomize_array(unsorted, len, 0, 65535);
