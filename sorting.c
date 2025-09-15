@@ -5,6 +5,7 @@
 #include <time.h>
 
 int compare_unsigned(const void *left, const void *right);
+void swap(unsigned *array, short position_a, short position_b);
 
 double sort_array(const char *algorithm, unsigned *array, short len) {
     clock_t startTick, endTick;
@@ -27,10 +28,6 @@ double sort_array(const char *algorithm, unsigned *array, short len) {
     return (double)(endTick - startTick) / CLOCKS_PER_SEC;
 }
 
-int compare_unsigned(const void *left, const void *right) {
-    return (*(unsigned *)left - *(unsigned *)right);
-}
-
 void selection_sort(unsigned *array, short len) {
     short currPos, minPos, pos;
     unsigned currVal, minVal, val;
@@ -51,5 +48,18 @@ void selection_sort(unsigned *array, short len) {
 
         array[currPos] = minVal;
         array[minPos] = currVal;
+    }
+}
+
+int compare_unsigned(const void *left, const void *right) {
+    return (*(unsigned *)left - *(unsigned *)right);
+}
+
+void swap(unsigned *array, short position_a, short position_b) {
+    unsigned valA;
+    if (position_a != position_b) {
+        valA = array[position_a];
+        array[position_a] = array[position_b];
+        array[position_b] = valA;
     }
 }
